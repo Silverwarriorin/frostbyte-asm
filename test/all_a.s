@@ -1,0 +1,25 @@
+NOP
+JMP Z
+jmp C
+JMP   NZ
+	JMP NC
+  JMP
+
+PUSH WZ
+PUSH  XL
+pop WZ
+    POP XL
+
+CALL Z
+CALL C
+CALL NZ
+	call NC
+CALL
+
+RET Z
+RET C
+  RET NZ
+RET NC
+RET
+
+HALT

@@ -1,0 +1,6 @@
+[submodule "lib/argparse"]
+	path = lib/argparse
+	url = git@github.com:morrisfranken/argparse.git
+[submodule "lib/termcolor"]
+	path = lib/termcolor
+	url = git@github.com:ikalnytskyi/termcolor.git
