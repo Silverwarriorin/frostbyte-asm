@@ -367,7 +367,7 @@ return_code assembler::parse_tokens() {
       int parsed_immediate;
 
       // See if it's a valid literal token, otherwise return failure
-      if (assembler::parse_literal(raw_immediate, parsed_immediate) !=
+      if (assembler::parse_literal(raw_immediate, parsed_immediate, token_line) !=
           SUCCESS) {
         return FAILURE;
       }
