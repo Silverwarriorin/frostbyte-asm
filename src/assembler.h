@@ -6,15 +6,14 @@
 #include <vector>
 
 namespace fb {
+
+struct token {
+  std::string token;
+  int number;
+};
+
 class assembler {
 public:
-  enum data_type {
-    BINARY,
-    HEX,
-    DECIMAL,
-    OCTAL
-
-  };
   assembler(std::ofstream &output_file, std::ifstream &input_file);
   ~assembler();
 
@@ -24,10 +23,10 @@ private:
   std::ofstream &output_file;
   std::ifstream &input_file;
 
-  std::vector<std::string> raw_token_vector;
+  std::vector<fb::token> raw_token_vector;
   std::vector<isa::instruction_token> parsed_token_vector;
 
-  return_code parse_literal(const std::string &literal, int& parsed_literal);
+  return_code parse_literal(const std::string &literal, int &parsed_literal);
 
   void get_tokens();
   return_code parse_tokens();
