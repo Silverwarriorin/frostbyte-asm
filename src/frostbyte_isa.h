@@ -7,6 +7,7 @@
 #include <string>
 #include <unordered_set>
 #include <vector>
+#include <variant>
 
 namespace isa {
 
@@ -22,7 +23,7 @@ struct reg {
 };
 
 struct instruction_token {
-  instruction instruction;
+  instruction inst;
   std::variant<std::monostate, reg, std::byte> op0;
   std::variant<std::monostate, reg, std::byte> op1;
 };
