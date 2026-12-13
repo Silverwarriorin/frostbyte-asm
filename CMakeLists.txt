@@ -11,7 +11,8 @@ add_executable(frostbyte-asm
     ./src/main.cxx
     ./src/log.cxx
     ./src/assembler.cxx
-    ./src/utils.cxx)
+    ./src/utils.cxx
+    ./src/tokenizer.cxx)
 
 target_include_directories(frostbyte-asm PUBLIC
     ./lib/argparse
