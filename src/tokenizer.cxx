@@ -24,7 +24,7 @@ return_code assembler::parse_tokens() {
     token = raw_token_vector.front().token; // Grab the first token
     token_line = raw_token_vector.front().number;
     
-    raw_token_vector.erase(raw_token_vector.begin());
+    raw_token_vector.pop();
 
     // See if it's a valid token, otherwise throw a syntax error
     try {
@@ -45,16 +45,15 @@ return_code assembler::parse_tokens() {
             !(isa::valid_jmp_suffix.find(raw_token_vector.front().token) ==
               isa::valid_jmp_suffix.end())) {
           // Next item in the set is a valid jump ending
-          parsed_token_vector.push_back(
+          parsed_token_vector.push(
               {{isa::instructions.at(token + " " + raw_token_vector.front().token)},
                std::monostate(),
                std::monostate()});
           log_inf("Parsed token: " + token + " " + raw_token_vector.front().token);
-          raw_token_vector.erase(
-              raw_token_vector
-                  .begin()); // Push "JMP something" and remove the stray token
+          raw_token_vector.pop(
+          ); // Push "JMP something" and remove the stray token
         } else {
-          parsed_token_vector.push_back({{isa::instructions.at(token)},
+          parsed_token_vector.push({{isa::instructions.at(token)},
                                          std::monostate(),
                                          std::monostate()});
           log_inf("Parsed token: " + token);
@@ -67,14 +66,13 @@ return_code assembler::parse_tokens() {
           return FAILURE;
         }
         // Next item in the set is a valid jump ending
-        parsed_token_vector.push_back(
+        parsed_token_vector.push(
             {{isa::instructions.at(token + " " + raw_token_vector.front().token)},
              std::monostate(),
              std::monostate()});
         log_inf("Parsed token: " + token + " " + raw_token_vector.front().token);
-        raw_token_vector.erase(
-            raw_token_vector
-                .begin()); // Push "JMP something" and remove the stray token
+        raw_token_vector.pop(
+        ); // Push "JMP something" and remove the stray token
       } else if (token == "POP") {
         if ((isa::valid_pop_suffix.find(raw_token_vector.front().token) ==
              isa::valid_pop_suffix.end())) {
@@ -82,29 +80,25 @@ return_code assembler::parse_tokens() {
           return FAILURE;
         }
         // Next item in the set is a valid jump ending
-        parsed_token_vector.push_back(
+        parsed_token_vector.push(
             {{isa::instructions.at(token + " " + raw_token_vector.front().token)},
              std::monostate(),
              std::monostate()});
         log_inf("Parsed token: " + token + " " + raw_token_vector.front().token);
-        raw_token_vector.erase(
-            raw_token_vector
-                .begin()); // Push "JMP something" and remove the stray token
+        raw_token_vector.pop(); // Push "JMP something" and remove the stray token
       } else if (token == "CALL") {
         if ((!raw_token_vector.empty()) &&
             !(isa::valid_call_suffix.find(raw_token_vector.front().token) ==
               isa::valid_call_suffix.end())) {
           // Next item in the set is a valid jump ending
-          parsed_token_vector.push_back(
+          parsed_token_vector.push(
               {{isa::instructions.at(token + " " + raw_token_vector.front().token)},
                std::monostate(),
                std::monostate()});
           log_inf("Parsed token: " + token + " " + raw_token_vector.front().token);
-          raw_token_vector.erase(
-              raw_token_vector
-                  .begin()); // Push "CALL something" and remove the stray token
+          raw_token_vector.pop(); // Push "CALL something" and remove the stray token
         } else {
-          parsed_token_vector.push_back({{isa::instructions.at(token)},
+          parsed_token_vector.push({{isa::instructions.at(token)},
                                          std::monostate(),
                                          std::monostate()});
           log_inf("Parsed token: " + token);
@@ -114,16 +108,14 @@ return_code assembler::parse_tokens() {
             !(isa::valid_ret_suffix.find(raw_token_vector.front().token) ==
               isa::valid_ret_suffix.end())) {
           // Next item in the set is a valid jump ending
-          parsed_token_vector.push_back(
+          parsed_token_vector.push(
               {{isa::instructions.at(token + " " + raw_token_vector.front().token)},
                std::monostate(),
                std::monostate()});
           log_inf("Parsed token: " + token + " " + raw_token_vector.front().token);
-          raw_token_vector.erase(
-              raw_token_vector
-                  .begin()); // Push "RET something" and remove the stray token
+          raw_token_vector.pop(); // Push "RET something" and remove the stray token
         } else {
-          parsed_token_vector.push_back({{isa::instructions.at(token)},
+          parsed_token_vector.push({{isa::instructions.at(token)},
                                          std::monostate(),
                                          std::monostate()});
           log_inf("Parsed token: " + token);
@@ -132,7 +124,7 @@ return_code assembler::parse_tokens() {
 
       // Non suffix A instructions
       else {
-        parsed_token_vector.push_back({{isa::instructions.at(token)},
+        parsed_token_vector.push({{isa::instructions.at(token)},
                                        std::monostate(),
                                        std::monostate()});
       }
@@ -143,7 +135,7 @@ return_code assembler::parse_tokens() {
     case isa::B: {
       if (token == "ST") {
         // We can drop the WZ
-        raw_token_vector.erase(raw_token_vector.begin());
+        raw_token_vector.pop();
 
         // But we need to parse R0
         std::string raw_register = raw_token_vector.front().token;
@@ -157,12 +149,12 @@ return_code assembler::parse_tokens() {
           return FAILURE;
         }
 
-        raw_token_vector.erase(raw_token_vector.begin());
+        raw_token_vector.pop();
         // Now parsed_reg should be a valid register
 
         log_inf("Parsed token: " + token + " " + raw_register);
 
-        parsed_token_vector.push_back(
+        parsed_token_vector.push(
             {{isa::instructions.at(token)}, {parsed_reg}, std::monostate()});
 
       } else if (token == "LD") {
@@ -179,16 +171,16 @@ return_code assembler::parse_tokens() {
           return FAILURE;
         }
 
-        raw_token_vector.erase(raw_token_vector.begin());
+        raw_token_vector.pop();
         // Now parsed_reg should be a valid register
 
         log_inf("Parsed token: " + token + " " + raw_register);
 
-        parsed_token_vector.push_back(
+        parsed_token_vector.push(
             {{isa::instructions.at(token)}, {parsed_reg}, std::monostate()});
 
         // Drop WZ
-        raw_token_vector.erase(raw_token_vector.begin());
+        raw_token_vector.pop();
 
       } else {
         // We can now assume that we are on a rot or shift instruction, and the
@@ -206,12 +198,12 @@ return_code assembler::parse_tokens() {
           return FAILURE;
         }
 
-        raw_token_vector.erase(raw_token_vector.begin());
+        raw_token_vector.pop();
         // Now parsed_reg should be a valid register
 
         log_inf("Parsed token: " + token + " " + raw_register);
 
-        parsed_token_vector.push_back(
+        parsed_token_vector.push(
             {{isa::instructions.at(token)}, {parsed_reg}, std::monostate()});
       }
       break;
@@ -234,7 +226,7 @@ return_code assembler::parse_tokens() {
         return FAILURE;
       }
 
-      raw_token_vector.erase(raw_token_vector.begin());
+      raw_token_vector.pop();
       // Now parsed_reg should be a valid register
 
       // Parse R1
@@ -249,12 +241,12 @@ return_code assembler::parse_tokens() {
         return FAILURE;
       }
 
-      raw_token_vector.erase(raw_token_vector.begin());
+      raw_token_vector.pop();
       // Now parsed_reg should be a valid register
       log_inf("Parsed token: " + token + " " + raw_register0 + "," +
               raw_register1);
 
-      parsed_token_vector.push_back(
+      parsed_token_vector.push(
           {{isa::instructions.at(token)}, {parsed_reg0}, {parsed_reg1}});
     } break;
     case isa::D: {
@@ -271,7 +263,7 @@ return_code assembler::parse_tokens() {
         return FAILURE;
       }
 
-      raw_token_vector.erase(raw_token_vector.begin());
+      raw_token_vector.pop();
       // Now parsed_reg should be a valid register
 
       // Parse imm8
@@ -285,14 +277,14 @@ return_code assembler::parse_tokens() {
       }
 
       // Great, it's valid
-      raw_token_vector.erase(raw_token_vector.begin());
+      raw_token_vector.pop();
       // Now parsed_reg should be a valid register
       log_inf("Parsed token: " + token + " " + raw_register0 + "," +
               std::to_string(parsed_immediate));
 
-      parsed_token_vector.push_back({{isa::instructions.at(token)},
+      parsed_token_vector.push({{isa::instructions.at(token)},
                                      {parsed_reg0},
-                                     {std::byte(parsed_immediate)}});
+                                     {char(parsed_immediate)}});
     } break;
     }
   } while (!raw_token_vector.empty());

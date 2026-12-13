@@ -1,8 +1,8 @@
 JMP NZ
 POP WZ
 PUSH WZ
-LDI G0, 5
-ldi  G1,3
+LDI G0, 0d5
+ldi  G1,0d3
 LDI WZH,   0x80
     LDI WZL,0x00
 

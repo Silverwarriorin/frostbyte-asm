@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iostream>
 #include <vector>
+#include <queue>
 
 namespace fb {
 
@@ -23,10 +24,11 @@ private:
   std::ofstream &output_file;
   std::ifstream &input_file;
 
-  std::vector<fb::token> raw_token_vector;
-  std::vector<isa::instruction_token> parsed_token_vector;
+  std::queue<fb::token> raw_token_vector;
+  std::queue<isa::instruction_token> parsed_token_vector;
 
   return_code parse_literal(const std::string &literal, int& parsed_literal, const int& token_line);
+  return_code dump_file();
 
   void get_tokens();
   return_code parse_tokens();
