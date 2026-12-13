@@ -316,19 +316,18 @@ return_code assembler::parse_literal(const std::string &literal,
     /*
       Data is a hex code, like 0xFF or 0hB6
 
-      First we want to verify that the size of the hex is only 2 digits (8 bits)
-      Otherwise, throw a syntax error
     */
-    if (literal_vector.size() != 2) {
-      log_error("Syntax error, hex value out of range on line " + std::to_string(token_line));
-    }
 
     /*
       Our hex value is good now
     */
     auto [ptr, ec] = std::from_chars(
-        literal_vector.data(), literal_vector.data() + 1, parsed_literal, 16);
+        literal_vector.data(), literal_vector.data() + literal_vector.size(), parsed_literal, 16);
     if (ec == std::errc()) {
+      if (parsed_literal > 255) {
+        log_error("Syntax error, hex value out of range on line " + std::to_string(token_line));
+        return FAILURE;
+      }
       log_inf("Valid hex literal parsed: " + std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
@@ -343,12 +342,7 @@ return_code assembler::parse_literal(const std::string &literal,
     /*
       Data is a binary code, like 0b00000000 or 0x11111010
 
-      First we want to verify that the size of the binary is only 8 digits (8
-      bits) Otherwise, throw a syntax error
     */
-    if (literal_vector.size() != 8) {
-      log_error("Syntax error, binary value out of range on line " + std::to_string(token_line));
-    }
 
     /*
       Our binary value is good now
@@ -356,6 +350,10 @@ return_code assembler::parse_literal(const std::string &literal,
     auto [ptr, ec] = std::from_chars(
         literal_vector.data(), literal_vector.data() + 7, parsed_literal, 2);
     if (ec == std::errc()) {
+      if (parsed_literal > 255) {
+        log_error("Syntax error, binary value out of range on line " + std::to_string(token_line));
+        return FAILURE;
+      }
       log_inf("Valid binary literal parsed: " + std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
