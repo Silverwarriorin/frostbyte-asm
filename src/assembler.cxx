@@ -389,7 +389,7 @@ return_code assembler::parse_tokens() {
 }
 
 return_code assembler::parse_literal(const std::string &literal,
-                                     int &parsed_literal, const int& line) {
+                                     int &parsed_literal, const int& token_line) {
   std::vector<char> literal_vector(literal.begin(), literal.end());
 
   /*
@@ -398,7 +398,7 @@ return_code assembler::parse_literal(const std::string &literal,
     never hurts to check
   */
   if (literal_vector.empty()) {
-    log_error("Syntax error, expected numeric literal");
+    log_error("Syntax error, expected numeric literal on line " + std::to_string(token_line));
     return FAILURE;
   } else if (literal_vector.front() == '0') {
     // Handles 0xblabla for the front character
@@ -416,7 +416,7 @@ return_code assembler::parse_literal(const std::string &literal,
       Otherwise, throw a syntax error
     */
     if (literal_vector.size() != 2) {
-      log_error("Syntax error, hex value out of range!");
+      log_error("Syntax error, hex value out of range on line " + std::to_string(token_line));
     }
 
     /*
@@ -428,10 +428,10 @@ return_code assembler::parse_literal(const std::string &literal,
       log_inf("Valid hex literal parsed: " + std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
-      log_error("Syntax error, invalid hex literal found!");
+      log_error("Syntax error, invalid hex literal found on line " + std::to_string(token_line));
       return FAILURE;
     } else if (ec == std::errc::result_out_of_range) {
-      log_error("Syntax error, hex value out of range!");
+      log_error("Syntax error, hex value out of range on line " + std::to_string(token_line));
       return FAILURE;
     }
 
@@ -443,7 +443,7 @@ return_code assembler::parse_literal(const std::string &literal,
       bits) Otherwise, throw a syntax error
     */
     if (literal_vector.size() != 8) {
-      log_error("Syntax error, binary value out of range!");
+      log_error("Syntax error, binary value out of range on line " + std::to_string(token_line));
     }
 
     /*
@@ -455,7 +455,7 @@ return_code assembler::parse_literal(const std::string &literal,
       log_inf("Valid binary literal parsed: " + std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
-      log_error("Syntax error, invalid binary literal found!");
+      log_error("Syntax error, invalid binary literal found on line " + std::to_string(token_line));
       return FAILURE;
     } else if (ec == std::errc::result_out_of_range) {
       log_error("Syntax error, binary value out of range!");
@@ -473,17 +473,17 @@ return_code assembler::parse_literal(const std::string &literal,
         parsed_literal, 10);
     if (ec == std::errc()) {
       if (parsed_literal > 255) {
-        log_error("Syntax error, decimal value out of range!");
+        log_error("Syntax error, decimal value out of range on line " + std::to_string(token_line));
         return FAILURE;
       }
       log_inf("Valid decimal literal parsed: " +
               std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
-      log_error("Syntax error, invalid decimal literal found!");
+      log_error("Syntax error, invalid decimal literal found on line " + std::to_string(token_line));
       return FAILURE;
     } else if (ec == std::errc::result_out_of_range) {
-      log_error("Syntax error, decimal value out of range!");
+      log_error("Syntax error, decimal value out of range on line " + std::to_string(token_line));
       return FAILURE;
     }
 
@@ -501,21 +501,21 @@ return_code assembler::parse_literal(const std::string &literal,
       if (parsed_literal > 255) {
         // Rather than hard checking its size in the list, we check its parsed
         // value
-        log_error("Syntax error, octal value out of range!");
+        log_error("Syntax error, octal value out of range on line " + std::to_string(token_line));
         return FAILURE;
       }
       log_inf("Valid octal literal parsed: " + std::to_string(parsed_literal));
       return SUCCESS;
     } else if (ec == std::errc::invalid_argument) {
-      log_error("Syntax error, invalid octal literal found!");
+      log_error("Syntax error, invalid octal literal found on line " + std::to_string(token_line));
       return FAILURE;
     } else if (ec == std::errc::result_out_of_range) {
-      log_error("Syntax error, octal value out of range!");
+      log_error("Syntax error, octal value out of range on line " + std::to_string(token_line));
       return FAILURE;
     }
 
   } else {
-    log_error("Unexpected literal type: " + std::string(1, front));
+    log_error("Unexpected literal type on line: " + std::to_string(token_line) + std::string(1, front));
     return FAILURE;
   }
   return FAILURE;

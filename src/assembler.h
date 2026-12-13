@@ -26,7 +26,7 @@ private:
   std::vector<fb::token> raw_token_vector;
   std::vector<isa::instruction_token> parsed_token_vector;
 
-  return_code parse_literal(const std::string &literal, int& parsed_literal, const int& line);
+  return_code parse_literal(const std::string &literal, int& parsed_literal, const int& token_line);
 
   void get_tokens();
   return_code parse_tokens();
