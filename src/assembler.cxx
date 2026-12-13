@@ -389,7 +389,7 @@ return_code assembler::parse_tokens() {
 }
 
 return_code assembler::parse_literal(const std::string &literal,
-                                     int &parsed_literal) {
+                                     int &parsed_literal, const int& line) {
   std::vector<char> literal_vector(literal.begin(), literal.end());
 
   /*
